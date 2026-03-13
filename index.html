@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Untuk Kamu ❤️</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#ff9a9e,#fecfef);
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+color:#5a2a2a;
+overflow:hidden;
+}
+
+/* floating hearts */
+
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:20px;
+animation:float 6s linear infinite;
+opacity:0.7;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+
+.wrapper{
+width:100%;
+max-width:500px;
+padding:20px;
+z-index:2;
+}
+
+.segment{
+display:none;
+background:white;
+padding:40px;
+border-radius:20px;
+box-shadow:0 15px 35px rgba(0,0,0,0.15);
+text-align:center;
+animation:fade 0.6s;
+}
+
+.segment.active{
+display:block;
+}
+
+h1{
+margin-top:0;
+}
+
+p{
+line-height:1.6;
+}
+
+button{
+margin-top:25px;
+padding:12px 26px;
+border:none;
+border-radius:30px;
+background:#ff6b81;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#ff4757;
+}
+
+.choice{
+display:flex;
+gap:15px;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+.highlight{
+margin-top:20px;
+padding:15px;
+background:#ffe4ec;
+border-radius:12px;
+font-weight:bold;
+color:#c2185b;
+font-size:16px;
+}
+
+.note{
+margin-top:25px;
+padding:15px;
+background:#fff0f5;
+border-radius:12px;
+font-size:14px;
+}
+
+footer{
+position:fixed;
+bottom:10px;
+width:100%;
+text-align:center;
+font-size:12px;
+color:#6b4a4a;
+z-index:2;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@media(max-width:500px){
+
+.segment{
+padding:30px 20px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<!-- SEGMENT 1 -->
+
+<div class="segment active" id="seg1">
+
+<h1>Halo Dhea Sayang . . . ❤️</h1>
+
+<p>
+Mas ada sesuatu buat dikasih ke adek.
+Klik lanjut ya...
+</p>
+
+<button onclick="nextSeg(2)">Lanjut</button>
+
+</div>
+
+
+
+<!-- SEGMENT 2 -->
+
+<div class="segment" id="seg2">
+
+<h1>Met Tanggal 13 yaa Adeekk Sayang ❤️</h1>
+
+<p>
+Makasiihh yaa udah mau nemenin mas.
+Dari awal sampai sekarang adek udah ngasih banyak banget buat mas.
+Maaf mas belum bisa kasih apa-apa ke adek.
+</p>
+
+<p>
+Semoga adek sama mas selalu punya waktu
+buat ketawa, cerita,
+juga bikin kenangan baru sama-sama.
+</p>
+
+<button onclick="nextSeg(3)">Lanjut</button>
+
+</div>
+
+
+
+<!-- SEGMENT 3 -->
+
+<div class="segment" id="seg3">
+
+<h1>Bukber Invitation 🍷</h1>
+
+<p>
+Mas mau ngajak Adek buka bareng.
+Kita diundang bukber sama Candra.
+Hari Minggu, di Rumahnya.
+</p>
+
+<p>
+Adek mau kan kesana bareng mas?
+</p>
+
+<div class="choice">
+
+<button onclick="acceptDinner()">Iyaa, Mauu 💖</button>
+
+<button id="noBtn" onclick="moveButton()">Enggak 😅</button>
+
+</div>
+
+</div>
+
+
+
+<!-- SEGMENT 4 -->
+
+<div class="segment" id="seg4">
+
+<h1>Makasihhh Sayaangg ❤️</h1>
+
+<div class="highlight" id="answerHighlight">
+Dhea menerima bukber invitation 💖
+</div>
+
+<p id="loveText"></p>
+
+<div class="note">
+
+📸 Screenshot halaman ini ya manis, terus kirim ke mas.
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+Dibuat sepenuh hati sama Alfian Ganteng
+</footer>
+
+<script>
+
+/* segment navigation */
+
+function nextSeg(id){
+
+document.querySelectorAll(".segment").forEach(seg=>{
+seg.classList.remove("active")
+})
+
+document.getElementById("seg"+id).classList.add("active")
+
+}
+
+/* dinner accepted */
+
+function acceptDinner(){
+
+document.getElementById("answerHighlight").innerText =
+"Dhea menerima bukber invitation 💖"
+
+nextSeg(4)
+
+startTyping()
+confetti()
+
+}
+
+/* tombol kabur */
+
+function moveButton(){
+
+let btn=document.getElementById("noBtn")
+
+let x=Math.random()*200-100
+let y=Math.random()*200-100
+
+btn.style.transform="translate("+x+"px,"+y+"px)"
+
+}
+
+/* typing love message */
+
+function startTyping(){
+
+let text="Mas seneng adek nemenin mas selama ini, makasiii banyak ya sayang udah selalu ada, ngasih ini itu, dan lain lainnyaa. Pokoknya The Best buat Cantikku, cintaku, manisku. Mas sayang adek ❤️"
+
+let i=0
+let speed=40
+
+function typing(){
+
+if(i<text.length){
+
+document.getElementById("loveText").innerHTML += text.charAt(i)
+
+i++
+
+setTimeout(typing,speed)
+
+}
+
+}
+
+typing()
+
+}
+
+/* floating hearts generator */
+
+setInterval(()=>{
+
+let heart=document.createElement("div")
+heart.className="heart"
+heart.innerHTML="❤️"
+
+heart.style.left=Math.random()*100+"vw"
+heart.style.fontSize=(Math.random()*10+15)+"px"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>{
+
+heart.remove()
+
+},6000)
+
+},500)
+
+/* simple confetti */
+
+function confetti(){
+
+for(let i=0;i<30;i++){
+
+let conf=document.createElement("div")
+
+conf.innerHTML="💖"
+
+conf.style.position="fixed"
+conf.style.left=Math.random()*100+"vw"
+conf.style.top="-20px"
+conf.style.fontSize="20px"
+
+conf.style.animation="float 4s linear"
+
+document.body.appendChild(conf)
+
+setTimeout(()=>{
+
+conf.remove()
+
+},4000)
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
